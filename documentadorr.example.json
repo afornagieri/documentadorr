@@ -1,0 +1,55 @@
+{
+  "copilot_cli": {
+    "executable": "copilot",
+    "model": "",
+    "agent_directory": ".documentadorr/copilot-agents"
+  },
+  "default_route": "documentation",
+  "agents": {
+    "writer": {
+      "cli_name": "Writer",
+      "profile_file": ".documentadorr/copilot-agents/.github/agents/writer.agent.md"
+    },
+    "reviewer": {
+      "cli_name": "Reviewer",
+      "profile_file": ".documentadorr/copilot-agents/.github/agents/reviewer.agent.md"
+    },
+    "synthesizer": {
+      "cli_name": "Synthesizer",
+      "profile_file": ".documentadorr/copilot-agents/.github/agents/synthesizer.agent.md"
+    }
+  },
+  "routes": {
+    "documentation": {
+      "priority": 10,
+      "intent_patterns": ["\\b(document|documentation|readme|tutorial|guide)\\b"],
+      "agents": ["writer", "reviewer", "synthesizer"],
+      "final_agent": "synthesizer",
+      "dialogue": {
+        "agents": ["writer", "reviewer"],
+        "rounds": 2
+      }
+    }
+  },
+  "prompts": {
+    "agent_task": "Pedido original:\n{{request}}",
+    "dialogue_turn": "Pedido original:\n{{request}}\n\nDiálogo até agora:\n{{transcript}}\n\n{{instruction}}\n\n{{escalation}}",
+    "dialogue_transcript_item": "### Turno {{n}} — {{agent}}\n{{content}}",
+    "dialogue_empty": "(nenhum turno anterior)",
+    "dialogue_first": "Este é o primeiro turno: escreva a primeira versão e liste dúvidas ao outro agente.",
+    "dialogue_next": "Este é o turno {{turn}} de {{total}}. Responda ao último turno do outro agente.",
+    "dialogue_last": "Este é o turno final: entregue a versão final e não faça novas perguntas.",
+    "escalation": "Se faltar uma informação que só a pessoa pode fornecer ou houver conflito sem solução, responda somente com WAITING_FOR_HUMAN: seguido de uma pergunta curta.",
+    "final_agent": "Pedido original:\n{{request}}\n\nResultados dos agentes:\n{{results}}\n\nEntregue a documentação final em português, sem inventar fatos. Se faltar informação essencial, responda somente com WAITING_FOR_HUMAN: e uma pergunta curta.",
+    "final_agent_item": "## {{agent}}\n{{content}}"
+  },
+  "premises": [],
+  "knowledge": [
+    {
+      "title": "Engenharia de requisitos",
+      "file": ".documentadorr/knowledge/requirements.md",
+      "agents": ["writer", "reviewer"]
+    }
+  ],
+  "retries": 1
+}

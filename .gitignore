@@ -1,0 +1,11 @@
+# Legacy session records may contain prompts and generated model output.
+.orchestrator/sessions/
+
+# Go build and test outputs.
+/documentadorr
+*.test
+coverage.out
+
+# Runtime output can contain prompts and generated documents.
+/documentadorr.json
+/.documentadorr/sessions/
