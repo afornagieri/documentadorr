@@ -24,8 +24,15 @@ Na raiz do repositório, autentique o Copilot CLI e copie a configuração de ex
 copilot login
 cp documentadorr.example.json documentadorr.json
 go run ./cmd/documentadorr --config documentadorr.json \
+  --app-path /caminho/para/outra-aplicacao \
   --request "Documente o fluxo de autenticação desta aplicação"
 ```
+
+`--app-path` é opcional. Quando informado, o Documentadorr concede aos agentes
+acesso somente de leitura à pasta indicada para consultar o código durante a
+documentação. O caminho pode ser absoluto ou relativo ao diretório atual; a
+pasta deve existir. Também é possível definir `copilot_cli.app_directory` no
+JSON; `--app-path` prevalece sobre essa configuração.
 
 Para escolher um modelo disponível no Copilot CLI, passe seu identificador:
 
@@ -48,13 +55,16 @@ a resposta final ficam em `.documentadorr/sessions/`; sessões não são retomad
 automaticamente depois que o processo termina.
 
 O adaptador usa `--add-dir` para carregar os agentes customizados em
-`.documentadorr/copilot-agents/.github/agents/`, seleciona o perfil com
-`--agent` e envia a tarefa em `--prompt`. Os perfis declaram `tools: []`.
+`.documentadorr/copilot-agents/.github/agents/` e, quando informado,
+disponibilizar o projeto-alvo. Os perfis permitem somente leitura e busca
+(`view`, `grep` e `glob`), selecionam o perfil com `--agent` e enviam a tarefa
+em `--prompt`.
 O CLI também desativa MCPs internos, instruções do workspace e a ferramenta de
 perguntas humana; a interação humana é controlada pelo workflow. O modo prompt
-exige `--allow-all-tools`, mas a lista de ferramentas do perfil continua vazia.
-O subprocesso recebe os argumentos sem passar por um shell. O adaptador fica em
-`internal/copilotcli` e pode ser substituído sem alterar o motor.
+exige `--allow-all-tools`, mas os perfis padrão continuam limitados às
+ferramentas de leitura. O subprocesso recebe os argumentos sem passar por um
+shell. O adaptador fica em `internal/copilotcli` e pode ser substituído sem
+alterar o motor.
 
 ## Personalizar agentes e conhecimento
 
@@ -74,9 +84,9 @@ O subprocesso recebe os argumentos sem passar por um shell. O adaptador fica em
   `{{request}}`, `{{transcript}}` e `{{results}}` são substituídos pelo motor.
 
 Perfis, premissas e conhecimento orientam o modelo, mas não garantem obediência.
-O conteúdo de fontes é enviado ao Copilot CLI e ao modelo selecionado; não
-inclua segredos que você não queira transmitir. O acesso às fontes pelo próprio
-agente é desabilitado; ele só recebe o conteúdo carregado pelo Documentadorr.
+O conteúdo de fontes e os arquivos do projeto consultados são enviados ao
+Copilot CLI e ao modelo selecionado; não inclua segredos que você não queira
+transmitir.
 
 ## Testes
 

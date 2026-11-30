@@ -22,6 +22,7 @@ import (
 func main() {
 	configPath := flag.String("config", "documentadorr.json", "path to the application configuration")
 	request := flag.String("request", "", "documentation request")
+	appPath := flag.String("app-path", "", "path to the application to document")
 	modelName := flag.String("model", "", "Copilot model identifier; defaults to the Copilot CLI selection")
 	copilotExecutable := flag.String("copilot-cli", "", "Copilot CLI executable path")
 	flag.Parse()
@@ -31,6 +32,9 @@ func main() {
 	config, err := app.LoadConfig(*configPath)
 	if err != nil {
 		fail(err)
+	}
+	if *appPath != "" {
+		config.CopilotCLI.AppDirectory = *appPath
 	}
 	if *modelName != "" {
 		config.CopilotCLI.Model = *modelName
@@ -42,6 +46,7 @@ func main() {
 		Executable:     config.CopilotCLI.Executable,
 		Model:          config.CopilotCLI.Model,
 		AgentDirectory: config.CopilotCLI.AgentDirectory,
+		AppDirectory:   config.CopilotCLI.AppDirectory,
 	})
 	if err != nil {
 		fail(err)

@@ -1,7 +1,7 @@
 ---
 name: Synthesizer
 description: "Consolida resultados, preserva divergências e entrega a documentação final."
-tools: []
+tools: ["view", "grep", "glob"]
 user-invocable: false
 ---
 

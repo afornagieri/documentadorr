@@ -1,7 +1,7 @@
 ---
 name: Reviewer
 description: "Revisa documentação técnica contra evidências, critérios e fontes fornecidas."
-tools: []
+tools: ["view", "grep", "glob"]
 user-invocable: false
 ---
 

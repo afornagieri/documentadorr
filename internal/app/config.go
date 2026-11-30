@@ -34,6 +34,7 @@ type CopilotCLI struct {
 	Executable     string `json:"executable,omitempty"`
 	Model          string `json:"model,omitempty"`
 	AgentDirectory string `json:"agent_directory"`
+	AppDirectory   string `json:"app_directory,omitempty"`
 }
 
 type Config struct {
